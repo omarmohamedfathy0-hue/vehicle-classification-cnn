@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "project": "vehicle",
+  "evaluation_date": "2026-12-31",
+  "evaluation_scope": "Local evaluation of the saved AI Studio inference bundle",
+  "publication_scope": "Aggregate evidence only; no images, raw reviews, individual input identifiers or model weights",
+  "original_training_reproduced_in_this_batch": false,
+  "evidence_type": "DEPLOYED_BASELINE_HELDOUT_EVALUATION_PASSED",
+  "architecture": "Frozen ImageNet MobileNetV3 Small + L2-normalized features + multinomial logistic regression",
+  "evaluated_original_architecture": false,
+  "labels": [
+    "Auto Rickshaws",
+    "Bikes",
+    "Cars",
+    "Motorcycles",
+    "Planes",
+    "Ships",
+    "Trains"
+  ],
+  "metrics": {
+    "n": 802,
+    "correct": 788,
+    "accuracy": 0.9825436408977556,
+    "accuracy_95_wilson": [
+      0.9709131035411142,
+      0.9895735921083099
+    ],
+    "balanced_accuracy": 0.9820252770389268,
+    "macro_f1": 0.9820103441491183,
+    "per_class": [
+      {
+        "label": "Auto Rickshaws",
+        "support": 99,
+        "precision": 0.9595959595959596,
+        "recall": 0.9595959595959596,
+        "f1": 0.9595959595959596
+      },
+      {
+        "label": "Bikes",
+        "support": 119,
+        "precision": 0.9916666666666667,
+        "recall": 1.0,
+        "f1": 0.99581589958159
+      },
+      {
+        "label": "Cars",
+        "support": 117,
+        "precision": 0.957983193277311,
+        "recall": 0.9743589743589743,
+        "f1": 0.9661016949152542
+      },
+      {
+        "label": "Motorcycles",
+        "support": 118,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "label": "Planes",
+        "support": 116,
+        "precision": 0.9913793103448276,
+        "recall": 0.9913793103448276,
+        "f1": 0.9913793103448276
+      },
+      {
+        "label": "Ships",
+        "support": 114,
+        "precision": 0.9824561403508771,
+        "recall": 0.9824561403508771,
+        "f1": 0.9824561403508771
+      },
+      {
+        "label": "Trains",
+        "support": 119,
+        "precision": 0.9913793103448276,
+        "recall": 0.9663865546218487,
+        "f1": 0.9787234042553192
+      }
+    ],
+    "confusion": [
+      [
+        95,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        119,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        114,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        118,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        115,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        112,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        115
+      ]
+    ]
+  },
+  "dataset_audit": {
+    "source_archive_sha256": {
+      "source_archive": "b6430f14e5ca02e25da9351efc6e4d4514b8503a64c1d42cb17ac6cf4cb8cacb"
+    },
+    "admission_counts": {
+      "oversized": 60,
+      "exact_duplicates": 142,
+      "dhash_duplicates": 38,
+      "conflicting_labels": 0
+    },
+    "manifest_sha256": "8ad9cdc8d5bcf6993e199a586ac8c39a8671e5a91398a96e87890858a5124134",
+    "exact_rgb_split_overlaps": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "split_counts": {
+      "train": 3745,
+      "validation": 802,
+      "test": 802
+    }
+  },
+  "model_sha256": {
+    "frozen_backbone": "ceac66c59d428f2480ea186aa08e7815b603961f6f971a8dcbc94a4d872fa503",
+    "classifier_head": "c517eafbdc14a0906d14fa742511869e09a2962a415b0bccc1dfa1d3468991b8"
+  },
+  "same_confusion_as_historical_baseline": true,
+  "compared_historical_report_sha256": "d52cafc494f661354e2934584e9a690d7c32e18637d091238f9e0412b009ab9e",
+  "original_workflow_status": "BLOCKED_MISSING_TRAINED_ORIGINAL_CHECKPOINT",
+  "limitations": [
+    "The original ResNet-50 / vehicle CNN was not trained or evaluated by this run.",
+    "Splits exclude exact RGB duplicates and identical 64-bit dHash values; this does not prove separation by subject or capture session.",
+    "The test data has already been evaluated historically; this rerun is reproduction, not a new unseen benchmark.",
+    "Wilson intervals assume independent observations; correlated images can reduce effective sample size."
+  ]
+}

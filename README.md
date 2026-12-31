@@ -4,9 +4,17 @@ Can a CNN learn vehicle categories from scratch? The network takes 224 × 224 in
 
 [Open the notebook](experiment.ipynb) · [Get the dataset on Kaggle](https://www.kaggle.com/datasets/mohamedmaher5/vehicle-classification)
 
+## Current evaluation · December 31, 2026
+
+The deployed seven-class **MobileNetV3 Small plus multinomial logistic regression baseline** scored **788/802 (98.25%)**, with macro F1 **0.9820**, on its reconstructed held-out test set. **These are baseline results, not results for the original CNN below.** The baseline uses approximately 70%/15%/15% training, validation and test splits, while the notebook below specifies 60%/20%/20%.
+
+No exact RGB overlap remained under the baseline deduplication rules. These checks do not guarantee separation by vehicle or capture session, and the test set was previously evaluated. The original CNN checkpoint and full training remain unavailable or incomplete.
+
+[Evaluation details and limitations](reports/current-evaluation/EVALUATION.md) · [Aggregate metrics](reports/current-evaluation/evaluation.json)
+
 ## Experiment record
 
-This version combines the local vehicle classifier and its Kaggle drafts. The source notebooks contain no completed held-out evaluation. Full-dataset accuracy remains unverified.
+This version combines the local vehicle classifier and its Kaggle drafts. The source notebooks contain no completed held-out evaluation of the original CNN. Its full-dataset accuracy remains unverified; the separate deployed MobileNet baseline has the current held-out evaluation above.
 
 The consolidated notebook restores the missing data loaders, isolates training augmentation and infers the output width from the class folders. It exports per-class counts for inspecting errors even when class sizes vary.
 
@@ -55,7 +63,7 @@ The notebook writes to `artifacts/vehicle-classification-cnn/`. Change `OUT` bef
 
 A random image split can put similar views of a single vehicle in multiple partitions. A future split by vehicle identity or capture session would test generalization to new vehicles.
 
-The repository contains code and documentation. Dataset files and trained weights stay local.
+The repository contains code and documentation. Dataset files and trained weights are not distributed in this repository.
 
 ## Offline test
 
